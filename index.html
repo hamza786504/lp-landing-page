@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水まわりトラブル 即日解決 | 完全版</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Mobile Wrapper for Desktop Centering */
+        body {
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", sans-serif;
+        }
+
+        .mobile-container {
+            max-width: 500px;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hero Specific Styling */
+        .hero-bg {
+            background: url("./images/background-hero.jpg") no-repeat;
+            background-position: bottom;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* The 4 Circle Badges at the top */
+        .top-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 30;
+        }
+
+        .top-badge-label {
+            position: absolute;
+            top: 10px;
+            transform: rotateZ(-7deg);
+            background: #2563eb;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 12px;
+            border-radius: 2px;
+            white-space: nowrap;
+            margin-bottom: -10px;
+            z-index: 31;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-badge-circle {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 4px solid;
+        }
+
+        /* Custom Floating Badges */
+        .badge-cloud {
+            background: url("./images/claude.png");
+            background-size: cover;
+            position: relative;
+            z-index: 20;
+        }
+
+        .star-badge {
+            background: #fef08a;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            width: 90px;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .bubble-bg {
+            background-image: url("./images/bubble.svg");
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sticker/Wave shape for OFF */
+        .off-sticker {
+            background: #dc2626;
+            color: white;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            width: 85px;
+            height: 85px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.1;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Text Colors */
+        .text-water-blue {
+            color: #0ea5e9;
+        }
+
+        .text-google-blue {
+            color: #4285f4;
+        }
+
+        .text-google-red {
+            color: #ea4335;
+        }
+
+        .text-google-yellow {
+            color: #fbbc05;
+        }
+
+        .text-google-green {
+            color: #34a853;
+        }
+
+        /* Woman Image Container */
+        .woman-container {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            z-index: 15;
+            width: 43%;
+            min-height: 370px;
+        }
+
+        .woman-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Stickers container */
+        .stickers-container {
+            position: absolute;
+            right: 10px;
+            top: 220px;
+            z-index: 25;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero content z-index */
+        .hero-content {
+            position: relative;
+            z-index: 20;
+            padding: 0 8px 0px;
+            padding-top: 24px;
+        }
+
+        /* Bottom bubbles */
+        .bottom-bubbles {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: start;
+            gap: 16px;
+            padding: 0 8px;
+        }
+
+        /* Main hero wrapper */
+        .hero-wrapper {
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Section common styles */
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #004aad;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #6cc4f7, #004aad);
+            border-radius: 2px;
+        }
+
+        .step-number {
+            background: #004aad;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #6cc4f7;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #004aad, #6cc4f7);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+        }
+
+        .badge-pill {
+            background: #fef08a;
+            color: #004aad;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        
+        .trouble-tag {
+            background: #6cc4f7;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <!-- ================= SECTION 1: HERO SECTION ================= -->
+        <section class="pt-3 pb-0 relative hero-wrapper">
+
+            <!-- TOP 4 CIRCLE BADGES -->
+            <div class="flex flex-row gap-4 justify-between px-4 relative z-30">
+                <!-- 1. Toilet -->
+                <div class="top-badge w-1/4">
+                    <div class="top-badge-label bg-[#6cc4f7]">トイレのつまり</div>
+                    <div class="top-badge-circle border-[#6cc4f7]">
+                        <div class="bg-gray-200 h-full rounded-full flex items-center justify-center text-[10px] text-gray-500 border border-gray-300">
+                            <img src="./images/1.png" class="w-full h-full" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 2. Toilet -->
+                <div class="top-badge w-1/4">
+                    <div class="top-badge-label bg-[#004aad]">トイレのつまり</div>
+                    <div class="top-badge-circle border-[#004aad]">
+                        <div class="bg-gray-200 h-full rounded-full flex items-center justify-center text-[10px] text-gray-500 border border-gray-300">
+                            <img src="./images/2.jpg" class="w-full h-full" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 3. Toilet -->
+                <div class="top-badge w-1/4">
+                    <div class="top-badge-label bg-[#6cc4f7]">トイレのつまり</div>
+                    <div class="top-badge-circle border-[#6cc4f7]">
+                        <div class="bg-gray-200 h-full rounded-full flex items-center justify-center text-[10px] text-gray-500 border border-gray-300">
+                            <img src="./images/3.jpg" class="w-full h-full" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 4. Toilet -->
+                <div class="top-badge w-1/4">
+                    <div class="top-badge-label bg-[#004aad]">トイレのつまり</div>
+                    <div class="top-badge-circle border-[#004aad]">
+                        <div class="bg-gray-200 h-full rounded-full flex items-center justify-center text-[10px] text-gray-500 border border-gray-300">
+                            <img src="./images/4.jpg" class="w-full h-full" alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO BACKGROUND WITH CONTENT -->
+            <div class="hero-bg relative mt-2">
+
+                <!-- HERO CONTENT (Text and elements) -->
+                <div class="hero-content">
+                    <!-- Label -->
+                    <div class="bg-[#6cc4f7] text-white text-lg px-2 py-1 rounded-lg shadow-sm mb-3 inline-block"
+                        style="font-weight: 800 !important;">
+                        水もれ・つまり
+                    </div>
+
+                    <div class="flex flex-row items-end justify-start">
+                        <!-- Main Titles -->
+                        <h1 class="text-7xl font-black text-water-blue leading-[0.9] tracking-tighter drop-shadow-sm">水
+                        </h1>
+                        <div class="flex flex-col items-start gap-1 mt-1">
+                            <span class="text-3xl font-black text-water-blue">まわりの <br /> トラブル</span>
+                        </div>
+                        <div class="flex items-center mt-1">
+                            <span class="text-3xl font-black drop-shadow-sm"
+                                style="color: #ffeb5b; -webkit-text-stroke: 0.5px #4a75ad; text-stroke: 0.3px #4a75ad;">
+                                即日解決
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Yellow Cloud Badge (Google 100) -->
+                    <div class="relative badge-cloud w-[250px] mt-4 flex items-center gap-0 px-4 py-2">
+                        <span class="flex items-center -translate-x-[15px] -translate-y-[20px] flex-row gap-0">
+                            <span class="text-google-blue text-3xl"
+                                style="-webkit-text-stroke: 0.5px white; font-weight: 900; text-stroke: 0.5px white;">
+                                G
+                            </span>
+                            <span class="text-google-red text-3xl"
+                                style="-webkit-text-stroke: 0.5px white; font-weight: 900; text-stroke: 0.5px white;">
+                                o
+                            </span>
+                            <span class="text-google-red text-3xl"
+                                style="-webkit-text-stroke: 0.5px white; font-weight: 900; text-stroke: 0.5px white;">
+                                o
+                            </span>
+                            <span class="text-google-blue text-3xl"
+                                style="-webkit-text-stroke: 0.5px white; font-weight: 900; text-stroke: 0.5px white;">
+                                g
+                            </span>
+                            <span class="text-google-green text-3xl"
+                                style="-webkit-text-stroke: 0.5px white; font-weight: 900; text-stroke: 0.5px white;">
+                                l
+                            </span>
+                            <span class="text-google-red text-3xl"
+                                style="-webkit-text-stroke: 0.5px white; font-weight: 900; text-stroke: 0.5px white;">
+                                e
+                            </span>
+                        </span>
+                        <span class="text-5xl -ml-4 font-black text-red-600" style="font-weight: 900;">100</span>
+                        <div class="absolute bottom-6 left-10 text-[10px] font-bold text-gray-700 bg-white px-2 rounded shadow-sm">
+                            クチコミ
+                        </div>
+                        <div class="flex flex-col items-start">
+                            <span class="text-xl font-black font-bold text-gray-800 ml-1"
+                                style="-webkit-text-stroke: 0.5px white; text-stroke: 0.5px white;">
+                                件
+                            </span>
+                            <span class="text-xl font-black font-bold text-blue-600 ml-2"
+                                style="-webkit-text-stroke: 0.5px white; text-stroke: 0.5px white;">
+                                突破
+                            </span>
+                        </div>
+                    </div>
+
+
+                    <!-- BOTTOM BUBBLES -->
+                    <div class="bottom-bubbles mt-8">
+
+
+                        <!-- Bubble 1 -->
+                        <div class="bubble-bg w-28 h-28 relative">
+                            <div class="absolute left-0 -top-[20px] -rotate-[10deg] bg-blue-200 text-blue-800 text-[20px] font-bold px-4 py-0 border border-white rounded shadow-sm">
+                                最短
+                            </div>
+                            <div class="flex items-center justify-start flex-row">
+                                <span class="text-4xl font-black text-red-600 leading-none">15</span>
+                                <span class="text-xl font-bold text-red-600 block mt-[-5px]">分</span>
+                            </div>
+                            <span class="text-sm font-bold text-red-600">訪問</span>
+                        </div>
+
+                        <!-- Bubble 2 -->
+                        <div class="bubble-bg w-28 h-28 relative">
+                            <div class="absolute left-0 -top-[14px] -rotate-[10deg] bg-blue-200 text-blue-800 text-[18px] font-bold px-4 py-0 border border-white rounded shadow-sm">
+                                累計実績
+                            </div>
+                            <div class="flex items-center justify-start flex-row">
+                                <span class="text-4xl font-black text-red-600 leading-none">5</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-lg font-black text-red-600">万件</span>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-red-600 block mt-[-5px]">以上</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WOMAN IMAGE - Over the hero background -->
+                <div class="woman-container">
+                    <img src="./images/girl-hero-section.png" alt="Woman" />
+                </div>
+
+
+
+            </div>
+
+            <!-- STICKERS OVERLAY - Highest z-index -->
+            <div class="stickers-container">
+                <!-- Red 50% Off Sticker -->
+                <div class="off-sticker">
+                    <span class="text-[10px] font-bold">Web割で</span>
+                    <span class="text-xl font-black">50%</span>
+                    <span class="text-[10px] font-bold">OFF</span>
+                </div>
+
+                <!-- Star Rating Badge -->
+                <div class="star-badge mt-2 bg-[#fef08a]">
+                    <span class="text-google-blue font-bold text-[10px]">G</span>
+                    <span class="text-google-red font-bold text-[10px]">o</span>
+                    <span class="text-google-yellow font-bold text-[10px]">o</span>
+                    <span class="text-google-blue font-bold text-[10px]">g</span>
+                    <span class="text-google-green font-bold text-[10px]">l</span>
+                    <span class="text-google-red font-bold text-[10px]">e</span>
+                    <span class="text-[8px] font-bold text-gray-700 block mt-[-2px]">クチコミ評価</span>
+                    <span class="text-2xl font-black text-red-600 leading-none">4.8</span>
+                    <span class="text-[6px] font-bold text-gray-600 absolute -bottom-4 bg-white px-1 rounded shadow-sm">2026年7月12日現在</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= SECTION 2: TROUBLE TYPES ================= -->
+        <section class="px-4 py-6 bg-white">
+            <div class="text-center mb-4">
+                <h2 class="section-title">対応トラブル</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                    <div class="text-2xl mb-1">🚽</div>
+                    <p class="text-sm font-bold text-gray-800">トイレつまり</p>
+                    <span class="trouble-tag">即日対応</span>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                    <div class="text-2xl mb-1">🚿</div>
+                    <p class="text-sm font-bold text-gray-800">水漏れ</p>
+                    <span class="trouble-tag">即日対応</span>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                    <div class="text-2xl mb-1">🛁</div>
+                    <p class="text-sm font-bold text-gray-800">給湯器トラブル</p>
+                    <span class="trouble-tag">即日対応</span>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                    <div class="text-2xl mb-1">🔧</div>
+                    <p class="text-sm font-bold text-gray-800">配管工事</p>
+                    <span class="trouble-tag">即日対応</span>
+                </div>
+            </div>
+            
+            <div class="mt-4 bg-yellow-50 rounded-xl p-3 border border-yellow-200 flex items-center gap-2">
+                <span class="text-xl">💡</span>
+                <p class="text-xs text-gray-700"><span class="font-bold">突然のトラブルも安心！</span> 365日24時間いつでもご連絡ください</p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: FLOW/STEPS ================= -->
+        <section class="px-4 py-6 bg-gray-50">
+            <div class="text-center mb-6">
+                <h2 class="section-title">作業の流れ</h2>
+                <p class="text-sm text-gray-600 mt-2">最短10分で駆け付け！</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="flex gap-4 mb-6">
+                <div class="step-number">1</div>
+                <div class="flex-1 feature-card">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge-pill">お問い合わせ</span>
+                        <span class="text-xs text-gray-500">24時間365日受付中</span>
+                    </div>
+                    <p class="text-sm font-bold text-gray-800">電話・LINE・Webフォーム</p>
+                    <p class="text-xs text-gray-600 mt-1">お客様の状況をヒアリングし、最短で現場へ向かいます</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">📞 即時対応</span>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">💬 LINE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex gap-4 mb-6">
+                <div class="step-number">2</div>
+                <div class="flex-1 feature-card">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge-pill">現地調査</span>
+                        <span class="text-xs text-gray-500">無料見積り</span>
+                    </div>
+                    <p class="text-sm font-bold text-gray-800">専門スタッフが現場を詳細調査</p>
+                    <p class="text-xs text-gray-600 mt-1">作業内容・料金を詳しく説明し、ご納得いただいてから作業開始</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded">💰 見積り無料</span>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">🔍 丁寧説明</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex gap-4 mb-6">
+                <div class="step-number">3</div>
+                <div class="flex-1 feature-card">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge-pill">作業開始</span>
+                        <span class="text-xs text-gray-500">迅速対応</span>
+                    </div>
+                    <p class="text-sm font-bold text-gray-800">専用機材でスピーディーに作業</p>
+                    <p class="text-xs text-gray-600 mt-1">お客様にご迷惑をかけないよう、丁寧に作業を進めます</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">⚡ スピーディー</span>
+                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded">🔧 専用機材</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex gap-4">
+                <div class="step-number">4</div>
+                <div class="flex-1 feature-card">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge-pill">作業完了</span>
+                        <span class="text-xs text-gray-500">動作確認</span>
+                    </div>
+                    <p class="text-sm font-bold text-gray-800">動作確認後、清掃して完了</p>
+                    <p class="text-xs text-gray-600 mt-1">作業後のアフターフォローも万全です</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">✅ 動作確認</span>
+                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">🛡️ 保証付き</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-4 text-center border-2 border-blue-200">
+                <p class="text-sm font-bold text-blue-800">📞 突然のトラブルも安心！</p>
+                <p class="text-xs text-gray-600 mt-1">365日24時間いつでもご連絡ください</p>
+                <div class="mt-2 flex justify-center gap-4 text-xs">
+                    <span class="bg-white px-3 py-1 rounded-full shadow-sm">🚗 最短15分</span>
+                    <span class="bg-white px-3 py-1 rounded-full shadow-sm">💰 見積り無料</span>
+                    <span class="bg-white px-3 py-1 rounded-full shadow-sm">🛡️ 保証付き</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: FEATURES/STRENGTHS ================= -->
+        <section class="px-4 py-6 bg-white">
+            <div class="text-center mb-6">
+                <h2 class="section-title">選ばれる4つの理由</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl p-4 text-center shadow-sm border border-blue-100">
+                    <div class="text-3xl mb-2">🏆</div>
+                    <p class="text-sm font-bold text-gray-800">即日対応</p>
+                    <p class="text-xs text-gray-600">最短15分で訪問</p>
+                    <div class="mt-2 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full inline-block">迅速</div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-white rounded-xl p-4 text-center shadow-sm border border-green-100">
+                    <div class="text-3xl mb-2">💰</div>
+                    <p class="text-sm font-bold text-gray-800">明朗会計</p>
+                    <p class="text-xs text-gray-600">追加料金なし</p>
+                    <div class="mt-2 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full inline-block">安心</div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-white rounded-xl p-4 text-center shadow-sm border border-purple-100">
+                    <div class="text-3xl mb-2">🔧</div>
+                    <p class="text-sm font-bold text-gray-800">専門技術</p>
+                    <p class="text-xs text-gray-600">経験豊富なスタッフ</p>
+                    <div class="mt-2 bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full inline-block">プロ</div>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-50 to-white rounded-xl p-4 text-center shadow-sm border border-yellow-100">
+                    <div class="text-3xl mb-2">🛡️</div>
+                    <p class="text-sm font-bold text-gray-800">保証付き</p>
+                    <p class="text-xs text-gray-600">作業後の安心保証</p>
+                    <div class="mt-2 bg-yellow-100 text-yellow-800 text-[10px] font-bold px-2 py-0.5 rounded-full inline-block">信頼</div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-4 flex items-center gap-3 border border-blue-200">
+                <div class="text-2xl">⭐</div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">累計実績 <span class="text-red-600 text-xl">5</span> 万件以上</p>
+                    <p class="text-xs text-gray-600">多くのお客様にご信頼いただいています</p>
+                </div>
+                <div class="ml-auto text-right">
+                    <span class="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full">実績</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: PRICE/GUARANTEE ================= -->
+        <section class="px-4 py-6 bg-gray-50">
+            <div class="text-center mb-6">
+                <h2 class="section-title">料金・保証について</h2>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="p-4 border-b border-gray-100">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">📋</span>
+                        <span class="font-bold text-gray-800">作業前の徹底説明</span>
+                    </div>
+                    <p class="text-sm text-gray-600">作業前にお見積りを提示し、ご納得いただいてから作業を開始します</p>
+                </div>
+                
+                <div class="p-4 border-b border-gray-100 bg-blue-50">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">💰</span>
+                        <span class="font-bold text-gray-800">明朗会計</span>
+                    </div>
+                    <p class="text-sm text-gray-600">追加料金なし！提示した金額で作業を完了します</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">✅ 追加料金なし</span>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">📊 見積り明示</span>
+                    </div>
+                </div>
+                
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">🛡️</span>
+                        <span class="font-bold text-gray-800">安心の保証</span>
+                    </div>
+                    <p class="text-sm text-gray-600">作業後のアフターフォローも万全。何かあればすぐに対応します</p>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">🛡️ 保証期間あり</span>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">📞 アフターサポート</span>
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded">⏰ 365日対応</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-red-50 rounded-xl p-3 border border-red-200 flex items-center gap-2">
+                <span class="text-xl">⚠️</span>
+                <p class="text-xs text-gray-700"><span class="font-bold text-red-600">注意：</span> 作業前の料金説明を明確に提示しています。ご不明な点はお気軽にお問い合わせください</p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: CONTACT/CTA ================= -->
+        <section class="px-4 py-6 bg-gradient-to-b from-blue-50 to-white">
+            <div class="contact-card">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-yellow-300 text-blue-900 px-3 py-1 rounded-full text-xs font-bold">📞 緊急対応</span>
+                    <span class="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-bold">24時間365日</span>
+                </div>
+                <h3 class="text-2xl font-black text-white mb-2">お問い合わせはこちら</h3>
+                <p class="text-sm text-white/90 mb-4">電話・LINE・Webフォームで受付中</p>
+                
+                <div class="flex flex-col gap-3">
+                    <a href="#" class="bg-white text-blue-900 font-bold py-3 px-4 rounded-xl text-center shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                        <i class="fas fa-phone"></i>
+                        0120-XXX-XXX
+                    </a>
+                    <div class="flex gap-2">
+                        <a href="#" class="flex-1 bg-green-500 text-white font-bold py-2 px-3 rounded-xl text-center text-sm hover:bg-green-600 transition flex items-center justify-center gap-1">
+                            <i class="fab fa-line"></i>
+                            LINE
+                        </a>
+                        <a href="#" class="flex-1 bg-blue-500 text-white font-bold py-2 px-3 rounded-xl text-center text-sm hover:bg-blue-600 transition flex items-center justify-center gap-1">
+                            <i class="fas fa-envelope"></i>
+                            メール
+                        </a>
+                        <a href="#" class="flex-1 bg-purple-500 text-white font-bold py-2 px-3 rounded-xl text-center text-sm hover:bg-purple-600 transition flex items-center justify-center gap-1">
+                            <i class="fas fa-globe"></i>
+                            Web
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-4 flex justify-center gap-4 text-xs text-white/80">
+                    <span>📱 24時間受付</span>
+                    <span>💬 LINE友達登録で割引</span>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <p class="text-xs text-gray-500">※ 現地調査・見積りは無料です</p>
+                <p class="text-xs text-gray-500">※ 作業前にお見積りを提示し、ご納得いただいてから作業を開始します</p>
+                <div class="mt-3 flex justify-center gap-3 flex-wrap">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full">🚗 最短15分</span>
+                    <span class="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full">💰 見積り無料</span>
+                    <span class="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full">🛡️ 保証付き</span>
+                    <span class="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full">📞 365日対応</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 7: REVIEWS/TESTIMONIALS ================= -->
+        <section class="px-4 py-6 bg-white">
+            <div class="text-center mb-6">
+                <h2 class="section-title">お客様の声</h2>
+                <p class="text-sm text-gray-600 mt-2">クチコミ評価 ★4.8</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-xs text-gray-500">5.0</span>
+                        <span class="text-xs text-gray-400 ml-auto">2026年7月</span>
+                    </div>
+                    <p class="text-sm text-gray-700">「トイレが突然詰まってしまい焦りましたが、電話してから15分で来ていただけました。迅速な対応ありがとうございます！」</p>
+                    <p class="text-xs text-gray-500 mt-1">- 東京都 S様</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-xs text-gray-500">5.0</span>
+                        <span class="text-xs text-gray-400 ml-auto">2026年6月</span>
+                    </div>
+                    <p class="text-sm text-gray-700">「水漏れで困っていましたが、丁寧に説明していただき、料金も明確でした。作業後のフォローも安心です。」</p>
+                    <p class="text-xs text-gray-500 mt-1">- 神奈川県 T様</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-yellow-400">★★★★☆</span>
+                        <span class="text-xs text-gray-500">4.8</span>
+                        <span class="text-xs text-gray-400 ml-auto">2026年6月</span>
+                    </div>
+                    <p class="text-sm text-gray-700">「給湯器が故障してしまい、すぐに来ていただけました。価格も他社よりお手頃で満足しています。」</p>
+                    <p class="text-xs text-gray-500 mt-1">- 千葉県 K様</p>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <span class="text-xs bg-blue-50 text-blue-800 px-3 py-1 rounded-full border border-blue-200">
+                    ⭐ 全評価平均 4.8 / 5.0
+                </span>
+                <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1 rounded-full border border-gray-200 ml-2">
+                    📊 総評価数 1,247件
+                </span>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 8: FAQ ================= -->
+        <section class="px-4 py-6 bg-gray-50">
+            <div class="text-center mb-6">
+                <h2 class="section-title">よくある質問</h2>
+            </div>
+
+            <div class="space-y-3">
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                    <details>
+                        <summary class="font-bold text-gray-800 text-sm cursor-pointer flex items-center gap-2">
+                            <span class="text-blue-600">Q.</span> 出張料金はかかりますか？
+                        </summary>
+                        <p class="text-sm text-gray-600 mt-2 pl-6">A. 出張料金は無料です。見積りも無料で行っておりますので、お気軽にご相談ください。</p>
+                    </details>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                    <details>
+                        <summary class="font-bold text-gray-800 text-sm cursor-pointer flex items-center gap-2">
+                            <span class="text-blue-600">Q.</span> 夜間や休日でも対応してもらえますか？
+                        </summary>
+                        <p class="text-sm text-gray-600 mt-2 pl-6">A. はい、365日24時間対応しております。深夜・早朝・祝日関係なくご連絡ください。</p>
+                    </details>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                    <details>
+                        <summary class="font-bold text-gray-800 text-sm cursor-pointer flex items-center gap-2">
+                            <span class="text-blue-600">Q.</span> 見積りを取った後、キャンセルはできますか？
+                        </summary>
+                        <p class="text-sm text-gray-600 mt-2 pl-6">A. はい、作業開始前であればキャンセル料は一切かかりません。お気軽にご相談ください。</p>
+                    </details>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                    <details>
+                        <summary class="font-bold text-gray-800 text-sm cursor-pointer flex items-center gap-2">
+                            <span class="text-blue-600">Q.</span> 保証期間はどのくらいですか？
+                        </summary>
+                        <p class="text-sm text-gray-600 mt-2 pl-6">A. 作業内容により異なりますが、基本的には作業後に不具合があれば無償で対応させていただきます。</p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <p class="text-xs text-gray-500">その他ご質問があれば、お気軽にお問い合わせください</p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 9: FOOTER ================= -->
+        <footer class="bg-gray-900 text-white px-4 py-6">
+            <div class="text-center">
+                <div class="mb-3">
+                    <p class="text-sm font-bold">水まわりトラブル 即日解決</p>
+                    <p class="text-xs text-gray-400 mt-1">365日24時間対応</p>
+                </div>
+                
+                <div class="flex justify-center gap-4 text-xs text-gray-400">
+                    <a href="#" class="hover:text-white transition">プライバシーポリシー</a>
+                    <a href="#" class="hover:text-white transition">特定商取引法</a>
+                    <a href="#" class="hover:text-white transition">お問い合わせ</a>
+                    <a href="#" class="hover:text-white transition">会社概要</a>
+                </div>
+                
+                <div class="mt-3 flex justify-center gap-4 text-xs text-gray-500">
+                    <span>📞 0120-XXX-XXX</span>
+                    <span>📧 info@example.com</span>
+                </div>
+                
+                <p class="text-xs text-gray-600 mt-4">© 2026 水まわりトラブル 即日解決 All Rights Reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
